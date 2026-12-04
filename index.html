@@ -146,7 +146,9 @@ document.addEventListener("keydown", e => { stop(); if (e.key === "ArrowLeft") p
 const START = 20000, EACH = 1000;           // ms: espera inicial y tiempo por elemento
 let timers = [];
 function stop() { timers.forEach(clearTimeout); timers = []; }
-items.forEach((_, i) => timers.push(setTimeout(() => pick(i), START + EACH * i)));
+const HOLD = { 2: 2000 };                  // ms que se queda la aguja en un color (2 = "Organiza tareas")
+let t0 = START;
+items.forEach((_, i) => { timers.push(setTimeout(() => pick(i), t0)); t0 += HOLD[i] || EACH; });
 segs.forEach(s => s.g.addEventListener("click", stop));
 </script>
 </body>
